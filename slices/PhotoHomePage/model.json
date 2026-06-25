@@ -1,0 +1,27 @@
+{
+  "id": "photo_home_page",
+  "type": "SharedSlice",
+  "name": "PhotoHomePage",
+  "description": "PhotoHomePage",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "mainphotohomepage": {
+          "type": "Image",
+          "config": {
+            "label": "MainPhotoHomePage",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -5,8 +5,7 @@ import {
   PrismicRichText,
 } from "@prismicio/react";
 
-export type MentionTextProps =
-  SliceComponentProps<Content.MentionTextSlice>;
+export type MentionTextProps = SliceComponentProps<Content.MentionTextSlice>;
 
 const MentionText: FC<MentionTextProps> = ({ slice }) => {
   return (

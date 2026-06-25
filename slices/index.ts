@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 
 export const components = {
   mention_text: dynamic(() => import("./MentionText")),
+  photo_home_page: dynamic(() => import("./PhotoHomePage")),
   post_text: dynamic(() => import("./PostText")),
   post_title: dynamic(() => import("./PostTitle")),
 };

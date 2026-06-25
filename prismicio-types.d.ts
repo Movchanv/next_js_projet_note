@@ -69,6 +69,71 @@ type ContentRelationshipFieldWithData<
   >;
 }[Exclude<TCustomType[number], string>["id"]];
 
+type HomepageDocumentDataSlicesSlice = PhotoHomePageSlice;
+
+/**
+ * Content for HomePage documents
+ */
+interface HomepageDocumentData {
+  /**
+   * Slice Zone field in *HomePage*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: homepage.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/slices
+   */
+  slices: prismic.SliceZone<HomepageDocumentDataSlicesSlice>; /**
+   * Meta Title field in *HomePage*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: homepage.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *HomePage*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: homepage.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *HomePage*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: homepage.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * HomePage document from Prismic
+ *
+ * - **API ID**: `homepage`
+ * - **Repeatable**: `false`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type HomepageDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithoutUID<
+    Simplify<HomepageDocumentData>,
+    "homepage",
+    Lang
+  >;
+
 type MentionpageDocumentDataSlicesSlice = MentionTextSlice;
 
 /**
@@ -199,7 +264,10 @@ export type PostpageDocument<Lang extends string = string> =
     Lang
   >;
 
-export type AllDocumentTypes = MentionpageDocument | PostpageDocument;
+export type AllDocumentTypes =
+  | HomepageDocument
+  | MentionpageDocument
+  | PostpageDocument;
 
 /**
  * Primary content in *MentionText → Default → Primary*
@@ -254,6 +322,51 @@ type MentionTextSliceVariation = MentionTextSliceDefault;
 export type MentionTextSlice = prismic.SharedSlice<
   "mention_text",
   MentionTextSliceVariation
+>;
+
+/**
+ * Primary content in *PhotoHomePage → Default → Primary*
+ */
+export interface PhotoHomePageSliceDefaultPrimary {
+  /**
+   * MainPhotoHomePage field in *PhotoHomePage → Default → Primary*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: photo_home_page.default.primary.mainphotohomepage
+   * - **Documentation**: https://prismic.io/docs/fields/image
+   */
+  mainphotohomepage: prismic.ImageField<never>;
+}
+
+/**
+ * Default variation for PhotoHomePage Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PhotoHomePageSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<PhotoHomePageSliceDefaultPrimary>,
+  never
+>;
+
+/**
+ * Slice variation for *PhotoHomePage*
+ */
+type PhotoHomePageSliceVariation = PhotoHomePageSliceDefault;
+
+/**
+ * PhotoHomePage Shared Slice
+ *
+ * - **API ID**: `photo_home_page`
+ * - **Description**: PhotoHomePage
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PhotoHomePageSlice = prismic.SharedSlice<
+  "photo_home_page",
+  PhotoHomePageSliceVariation
 >;
 
 /**
@@ -367,6 +480,9 @@ declare module "@prismicio/client" {
 
   namespace Content {
     export type {
+      HomepageDocument,
+      HomepageDocumentData,
+      HomepageDocumentDataSlicesSlice,
       MentionpageDocument,
       MentionpageDocumentData,
       MentionpageDocumentDataSlicesSlice,
@@ -378,6 +494,10 @@ declare module "@prismicio/client" {
       MentionTextSliceDefaultPrimary,
       MentionTextSliceVariation,
       MentionTextSliceDefault,
+      PhotoHomePageSlice,
+      PhotoHomePageSliceDefaultPrimary,
+      PhotoHomePageSliceVariation,
+      PhotoHomePageSliceDefault,
       PostTextSlice,
       PostTextSliceDefaultPrimary,
       PostTextSliceVariation,
