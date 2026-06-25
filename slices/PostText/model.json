@@ -1,0 +1,26 @@
+{
+  "id": "post_text",
+  "type": "SharedSlice",
+  "name": "PostText",
+  "description": "PostText",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "posttext": {
+          "type": "Text",
+          "config": {
+            "label": "PostText",
+            "placeholder": "Add some text here to describe a post"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

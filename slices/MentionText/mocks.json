@@ -1,0 +1,25 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"titlemention": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Occaecat minim culpa minim dolor sit."
+						}
+					}
+				]
+			},
+			"mentiondescription": {
+				"__TYPE__": "FieldContent",
+				"value": "citizen",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]

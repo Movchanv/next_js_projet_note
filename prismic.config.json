@@ -1,0 +1,12 @@
+{
+  "repositoryName": "nextjsnote",
+    "libraries": [
+    "./slices"
+  ],
+  "routes": [
+      {
+        "type": "mentionpage",
+        "path": "/mentions"
+      }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"posttitle": {
+				"__TYPE__": "StructuredTextContent",
+				"value": [
+					{
+						"type": "paragraph",
+						"content": {
+							"text": "Pariatur magna laborum ipsum fugiat aliquip voluptate officia nulla."
+						}
+					}
+				]
+			}
+		},
+		"items": []
+	}
+]

@@ -1,0 +1,35 @@
+{
+  "id": "mention_text",
+  "type": "SharedSlice",
+  "name": "MentionText",
+  "description": "MentionText",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "docURL": "...",
+      "version": "initial",
+      "description": "Default",
+      "imageUrl": "",
+      "primary": {
+        "titlemention": {
+          "type": "StructuredText",
+          "config": {
+            "label": "TitleMention",
+            "placeholder": "Any Title of Mention",
+            "allowTargetBlank": true,
+            "multi": "preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl,paragraph"
+          }
+        },
+        "mentiondescription": {
+          "type": "Text",
+          "config": {
+            "label": "MentionDescription",
+            "placeholder": "Description of mention"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

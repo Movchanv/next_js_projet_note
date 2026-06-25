@@ -1,0 +1,14 @@
+[
+	{
+		"__TYPE__": "SharedSliceContent",
+		"variation": "default",
+		"primary": {
+			"posttext": {
+				"__TYPE__": "FieldContent",
+				"value": "him",
+				"type": "Text"
+			}
+		},
+		"items": []
+	}
+]
