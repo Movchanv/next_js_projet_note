@@ -8,10 +8,36 @@ import Candidature from "@/composants/layout/candidature";
 
 export default function ProfilPage() {
   const saved = useSavedJobs((state) => state.saved);
+  const prune = useSavedJobs((state) => state.prune);
   const candidatures = useCandidatures((state) => state.candidatures);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  useEffect(() => {
+    if (!mounted) return;
+
+    const ids = useSavedJobs.getState().saved.map((job) => job.id);
+    if (ids.length === 0) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/posts/check", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids }),
+        });
+        if (!res.ok) return;
+        const { existingIds } = await res.json();
+        if (!cancelled) prune(existingIds);
+      } catch {}
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [mounted, prune]);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">

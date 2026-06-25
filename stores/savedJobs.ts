@@ -8,6 +8,7 @@ type SavedJobsState = {
   saved: SavedJob[];
   toggle: (job: SavedJob) => void;
   isSaved: (id: string) => boolean;
+  prune: (validIds: string[]) => void;
 };
 
 export const useSavedJobs = create<SavedJobsState>()(
@@ -24,6 +25,10 @@ export const useSavedJobs = create<SavedJobsState>()(
           };
         }),
       isSaved: (id) => get().saved.some((j) => j.id === id),
+      prune: (validIds) =>
+        set((state) => ({
+          saved: state.saved.filter((j) => validIds.includes(j.id)),
+        })),
     }),
     { name: "saved-jobs" },
   ),

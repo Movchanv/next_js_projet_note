@@ -1,13 +1,31 @@
 import { createClient } from "@/prismicio";
 import Job from "@/composants/layout/job";
 import Tag from "@/composants/ui/tag";
+import Pagination from "@/composants/ui/pagination";
 
-export default async function PostsPage() {
+const PAGE_SIZE = 6;
+
+export default async function PostsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page } = await searchParams;
+  const currentPage = Math.max(1, Number(page) || 1);
+
   const client = createClient();
 
-  const posts = await client.getAllByType("postpage");
+  const response = await client.getByType("postpage", {
+    orderings: [
+      { field: "document.first_publication_date", direction: "desc" },
+    ],
+    page: currentPage,
+    pageSize: PAGE_SIZE,
+  });
+  const posts = response.results;
 
-  const tags = [...new Set(posts.flatMap((post) => post.tags))].sort();
+  const allPosts = await client.getAllByType("postpage");
+  const tags = [...new Set(allPosts.flatMap((post) => post.tags))].sort();
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">
@@ -19,7 +37,7 @@ export default async function PostsPage() {
           <span className="material-symbols-outlined text-[20px] leading-none">
             work
           </span>
-          <span>{posts.length} offres</span>
+          <span>{response.total_results_size} offres</span>
         </div>
       </div>
       <div className="mt-3 h-0.5 w-full bg-gradient-to-r from-[#2196f3] via-[#2196f3]/70 to-[#2196f3]/10" />
@@ -37,6 +55,12 @@ export default async function PostsPage() {
           <Job key={post.id} post={post} />
         ))}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={response.total_pages}
+        basePath="/posts"
+      />
     </main>
   );
 }

@@ -20,3 +20,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Vercel
 
 Open [https://next-js-projet-note-id4em9ywa-movchanvs-projects.vercel.app/]
+
+## Route API
+
+```bash
+curl http://localhost:3000/api/offres
+```

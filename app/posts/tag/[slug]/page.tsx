@@ -2,20 +2,33 @@ import { createClient } from "@/prismicio";
 import { filter } from "@prismicio/client";
 import Job from "@/composants/layout/job";
 import ButtonBleu from "@/composants/ui/buttonBleu";
+import Pagination from "@/composants/ui/pagination";
+
+const PAGE_SIZE = 6;
 
 export default async function PostsByTagPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ page?: string }>;
 }) {
   const { slug } = await params;
+  const { page } = await searchParams;
   const tag = decodeURIComponent(slug);
+  const currentPage = Math.max(1, Number(page) || 1);
 
   const client = createClient();
 
-  const posts = await client.getAllByType("postpage", {
+  const response = await client.getByType("postpage", {
     filters: [filter.at("document.tags", [tag])],
+    orderings: [
+      { field: "document.first_publication_date", direction: "desc" },
+    ],
+    page: currentPage,
+    pageSize: PAGE_SIZE,
   });
+  const posts = response.results;
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-10">
@@ -29,7 +42,7 @@ export default async function PostsByTagPage({
           <span className="material-symbols-outlined text-[20px] leading-none">
             work
           </span>
-          <span>{posts.length} offres</span>
+          <span>{response.total_results_size} offres</span>
         </div>
       </div>
       <div className="mt-3 h-0.5 w-full bg-gradient-to-r from-[#2196f3] via-[#2196f3]/70 to-[#2196f3]/10" />
@@ -39,6 +52,12 @@ export default async function PostsByTagPage({
           <Job key={post.id} post={post} />
         ))}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={response.total_pages}
+        basePath={`/posts/tag/${encodeURIComponent(tag)}`}
+      />
     </main>
   );
 }
