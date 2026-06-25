@@ -62,7 +62,7 @@ export default async function PostPage({
         {description}
       </p>
 
-      <ContactForm />
+      <ContactForm post={post} title={title} />
     </main>
   );
 }

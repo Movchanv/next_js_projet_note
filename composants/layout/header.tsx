@@ -16,15 +16,27 @@ export default function Header() {
           />
         </Link>
 
-        <Link
-          href="/profil"
-          aria-label="Mon profil"
-          className="flex items-center justify-center text-white/90 transition-colors hover:text-white"
-        >
-          <span className="material-symbols-outlined text-[28px] leading-none">
-            account_circle
-          </span>
-        </Link>
+        <div className="flex items-center gap-5">
+          <Link
+            href="/mentions"
+            aria-label="Mentions légales"
+            className="flex items-center justify-center text-white/90 transition-colors hover:text-white"
+          >
+            <span className="material-symbols-outlined text-[26px] leading-none">
+              gavel
+            </span>
+          </Link>
+
+          <Link
+            href="/profil"
+            aria-label="Mon profil"
+            className="flex items-center justify-center text-white/90 transition-colors hover:text-white"
+          >
+            <span className="material-symbols-outlined text-[28px] leading-none">
+              account_circle
+            </span>
+          </Link>
+        </div>
       </div>
     </header>
   );

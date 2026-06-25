@@ -1,4 +1,3 @@
-// app/mentions/page.tsx
 
 import { createClient } from "@/prismicio";
 import { SliceZone } from "@prismicio/react";

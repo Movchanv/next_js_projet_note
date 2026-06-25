@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useSavedJobs } from "@/stores/savedJobs";
+import { useCandidatures } from "@/stores/candidatures";
 import Job from "@/composants/layout/job";
+import Candidature from "@/composants/layout/candidature";
 
 export default function ProfilPage() {
   const saved = useSavedJobs((state) => state.saved);
+  const candidatures = useCandidatures((state) => state.candidatures);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -36,7 +39,18 @@ export default function ProfilPage() {
       <h2 className="mt-12 text-lg font-semibold text-[#2196f3]">
         Historique des candidatures
       </h2>
-      <p className="mt-4 text-sm text-zinc-500">À venir.</p>
+
+      {mounted && candidatures.length > 0 ? (
+        <div className="mt-4">
+          {candidatures.map((post) => (
+            <Candidature key={post.id} post={post} />
+          ))}
+        </div>
+      ) : (
+        <p className="mt-4 text-sm text-zinc-500">
+          {mounted ? "Aucune candidature envoyée pour le moment." : ""}
+        </p>
+      )}
     </main>
   );
 }
