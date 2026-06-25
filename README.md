@@ -21,6 +21,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 Voir le lien dans le mail
 
+OU
+
+[https://next-js-projet-note.vercel.app/]
+
 ## Route API
 
 ```bash
