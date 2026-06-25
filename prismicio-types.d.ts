@@ -199,12 +199,38 @@ export type MentionpageDocument<Lang extends string = string> =
     Lang
   >;
 
+/**
+ * Item in *PostPage → Emails*
+ */
+export interface PostpageDocumentDataEmailsItem {
+  /**
+   * OneEmail field in *PostPage → Emails*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: *None*
+   * - **API ID Path**: postpage.emails[].oneemail
+   * - **Documentation**: https://prismic.io/docs/fields/text
+   */
+  oneemail: prismic.KeyTextField;
+}
+
 type PostpageDocumentDataSlicesSlice = PostTextSlice | PostTitleSlice;
 
 /**
  * Content for PostPage documents
  */
 interface PostpageDocumentData {
+  /**
+   * Emails field in *PostPage*
+   *
+   * - **Field Type**: Group
+   * - **Placeholder**: *None*
+   * - **API ID Path**: postpage.emails[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+   */
+  emails: prismic.GroupField<Simplify<PostpageDocumentDataEmailsItem>>;
+
   /**
    * Slice Zone field in *PostPage*
    *
@@ -488,6 +514,7 @@ declare module "@prismicio/client" {
       MentionpageDocumentDataSlicesSlice,
       PostpageDocument,
       PostpageDocumentData,
+      PostpageDocumentDataEmailsItem,
       PostpageDocumentDataSlicesSlice,
       AllDocumentTypes,
       MentionTextSlice,

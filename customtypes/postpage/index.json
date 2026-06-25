@@ -12,6 +12,22 @@
           "label": "UID"
         }
       },
+      "emails": {
+        "type": "Group",
+        "config": {
+          "label": "Emails",
+          "repeat": true,
+          "fields": {
+            "oneemail": {
+              "type": "Text",
+              "config": {
+                "label": "OneEmail",
+                "placeholder": ""
+              }
+            }
+          }
+        }
+      },
       "slices": {
         "type": "Slices",
         "fieldset": "Slice Zone",
